@@ -60,7 +60,7 @@ export function toDotCase(
     prefix: string = '',
 ) {
     Object.keys(obj).forEach(function (key) {
-        if (typeof (obj[key]) === 'object' && !Array.isArray(obj[key])) {
+        if (obj[key] !== null && typeof (obj[key]) === 'object' && !Array.isArray(obj[key])) {
             toDotCase(obj[key], target, prefix + key + '.');
         } else {
             return target[prefix + key] = obj[key];

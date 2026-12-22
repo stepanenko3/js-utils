@@ -151,10 +151,10 @@ export function setupWordRotation(
     }, interval);
 }
 
-export const requestAnimFrame = window.requestAnimationFrame
-    || function (callback: Function) {
-        window.setTimeout(callback, 1000 / 60);
-    };
+// Bound to window ("Illegal invocation" as helpers.requestAnimFrame()), and safe to import without a window (SSR).
+export const requestAnimFrame: (callback: FrameRequestCallback) => number = typeof window !== 'undefined' && window.requestAnimationFrame
+    ? window.requestAnimationFrame.bind(window)
+    : (callback: FrameRequestCallback) => setTimeout(() => callback(Date.now()), 1000 / 60) as unknown as number;
 
 export function generateUrl(params: string[]) {
     return '/' + (params || [])

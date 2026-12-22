@@ -51,9 +51,6 @@ export function setInputValue(
     if (input instanceof HTMLInputElement && tag === 'input') {
         const el: HTMLInputElement | null = form.querySelector(`input[name="${name}"][value="${value}"]`);
 
-        if (!el)
-            return;
-
         if (input.type === 'checkbox') {
             if (el) {
                 el.checked = !el.checked;

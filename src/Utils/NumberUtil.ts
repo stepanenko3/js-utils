@@ -21,8 +21,8 @@ export function declOfNum(
     return titles[(number % 100 > 4 && number % 100 < 20) ? 2 : cases[(number % 10 < 5) ? number % 10 : 5]];
 }
 
-export function isNumeric(n: string): boolean {
-    return !Number.isNaN(parseFloat(n)) && Number.isFinite(n);
+export function isNumeric(n: string | number): boolean {
+    return !Number.isNaN(parseFloat(String(n))) && Number.isFinite(Number(n));
 }
 
 export function random(

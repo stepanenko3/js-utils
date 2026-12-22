@@ -1,4 +1,4 @@
-export default class CacheService extends Map<string, number> {
+export default class CacheService extends Map<string, any> {
     private timeouts: any = {};
 
     constructor(array: any = []) {

@@ -222,8 +222,8 @@ export function isVisible(element: HTMLElement | string) {
         return false;
     }
 
-    while (!(/body/i).test(<any>el)) {
-        el = el.parentNode as HTMLElement;
+    while (el.parentElement && el.tagName !== 'BODY') {
+        el = el.parentElement;
 
         style = getStyle(el);
 

@@ -15,8 +15,29 @@ import ScrollUtil from './src/Utils/ScrollUtil';
 import StringUtil from './src/Utils/StringUtil';
 import TranslateUtil from './src/Utils/TranslateUtil';
 
-const main = {
-    cookie: Cookies,
+export type CookieApi = typeof Cookies;
+
+const cookie: CookieApi = Cookies;
+
+// Annotated: declaration emit cannot name the js-cookie type on its own.
+const main: {
+    cookie: CookieApi,
+    array: typeof ArrayUtil,
+    dom: typeof DomUtil,
+    event: typeof EventUtil,
+    form: typeof FormUtil,
+    helpers: typeof HelpersUtil,
+    http: typeof HttpUtil,
+    notify: typeof NotifyUtil,
+    number: typeof NumberUtil,
+    object: typeof ObjectUtil,
+    operator: typeof OperatorUtil,
+    progress: typeof ProgressUtil,
+    scroll: typeof ScrollUtil,
+    string: typeof StringUtil,
+    translate: typeof TranslateUtil,
+} = {
+    cookie,
     array: ArrayUtil,
     dom: DomUtil,
     event: EventUtil,
@@ -35,7 +56,7 @@ const main = {
 
 export {
     main as default,
-    Cookies as cookie,
+    cookie,
     ArrayUtil as array,
     DomUtil as dom,
     EventUtil as event,

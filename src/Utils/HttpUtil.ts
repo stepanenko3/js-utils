@@ -37,18 +37,14 @@ export function handleError(
         let formattedTime = '';
 
         if (status === 429) {
-            const date = new Date(parseInt(headers['x-ratelimit-reset']) * 1000);
-            const hours = date.getHours();
-            const seconds = parseInt('0' + date.getSeconds(), 10);
+            const date = new Date(parseInt(headers?.['x-ratelimit-reset'], 10) * 1000);
 
-            let minutes: string | number = date.getMinutes();
+            // Round up to the next minute (10:59:30 -> 11:00).
+            if (date.getSeconds() > 5) {
+                date.setMinutes(date.getMinutes() + 1, 0, 0);
+            }
 
-            if (seconds > 5)
-                minutes += 1;
-
-            minutes = '0' + minutes;
-
-            formattedTime = `${hours}:${minutes.substr(-2)}`;
+            formattedTime = `${date.getHours()}:${String(date.getMinutes()).padStart(2, '0')}`;
 
             messages[429] = __('errors.code.429', {
                 time: formattedTime,
@@ -65,12 +61,12 @@ export function handleError(
             message = messages[status];
         }
 
-        if (!message && data.message) {
+        if (!message && data?.message) {
             message = data.message;
         }
 
-        if (data && data.redirect) {
-            message = `<a href="${data.redirect}>${message}</a>`;
+        if (data?.redirect) {
+            message = `<a href="${data.redirect}">${message || messages.default}</a>`;
         }
     } else if (error && error.request) {
         console.log(error.request);

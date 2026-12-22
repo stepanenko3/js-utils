@@ -15,7 +15,7 @@ export function show(
             position: 'bottom-right',
             showclose: true,
             progressbar: 'bottom',
-            opactiy: 1,
+            opacity: 1,
             class: {
                 title: `vtoast__title ${(options.elementsStyle || 'dark') === 'light' ? 'text-white' : ''}`,
             },
